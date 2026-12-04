@@ -10,6 +10,7 @@ export interface LionHistoryRaw {
   courier_name?: string;
   received_by?: string | null;
   attachment?: string[] | null;
+  reason?: string;
 }
 
 export interface LionSttRaw {
@@ -20,8 +21,13 @@ export interface LionSttRaw {
   origin: string;
   destination: string;
   chargeable_weight: number;
+  gross_weight?: number;
+  volume_weight?: number;
+  pieces?: number;
+  chargeable_total_tariff?: number;
   product_type: string;
   current_status: string;
+  status_code?: string;
   history: LionHistoryRaw[];
 }
 
